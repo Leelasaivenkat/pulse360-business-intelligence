@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+# Power BI's generated local cache
+.pbi/
+*.pbix
