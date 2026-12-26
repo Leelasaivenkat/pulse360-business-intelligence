@@ -120,5 +120,113 @@
       "Desktop visuals inspected; no screenshot file saved or claimed"
     ],
     "mobile_visuals_verified": false
+  },
+  "native_semantic_model_TOM": {
+    "status": "passed",
+    "library": "Microsoft.AnalysisServices 19.114.12",
+    "metadata_deserialization_and_roundtrip": true,
+    "compatibilityLevel": 1600,
+    "tables": 14,
+    "columns": 50,
+    "measures": 65,
+    "relationships": 15,
+    "relationChecks": [
+      {
+        "From": "fact_visitor.cohort_date",
+        "To": "dim_date.cohort_date",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_visitor.hour",
+        "To": "dim_hour.hour",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_visitor.language",
+        "To": "dim_language.language",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_visitor.channel",
+        "To": "dim_channel.channel",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_booking.cohort_date",
+        "To": "dim_date.cohort_date",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_booking.hour",
+        "To": "dim_hour.hour",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_booking.language",
+        "To": "dim_language.language",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_booking.channel",
+        "To": "dim_channel.channel",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_payment.cohort_date",
+        "To": "dim_date.cohort_date",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_payment.hour",
+        "To": "dim_hour.hour",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_payment.language",
+        "To": "dim_language.language",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_payment.channel",
+        "To": "dim_channel.channel",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_capacity.cohort_date",
+        "To": "dim_date.cohort_date",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_capacity.hour",
+        "To": "dim_hour.hour",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      },
+      {
+        "From": "fact_capacity.language",
+        "To": "dim_language.language",
+        "Behavior": "OneDirection",
+        "IsActive": true
+      }
+    ],
+    "native_m_engine_executed": false,
+    "native_dax_engine_executed": false
+  },
+  "native_TMSL_schema": {
+    "status": "passed",
+    "method": "Microsoft.AnalysisServices.Tabular.JsonSerializer.GenerateSchema for Database, compatibilityLevel 1600, PowerBI mode"
   }
 }
