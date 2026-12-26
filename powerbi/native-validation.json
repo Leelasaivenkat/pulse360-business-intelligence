@@ -1,0 +1,124 @@
+{
+  "status": "Static native Power BI project checks passed",
+  "native_project_source": true,
+  "native_pbix_generated": false,
+  "windows_desktop_runtime_verified": false,
+  "report_validator": {
+    "validator": "Microsoft Power BI Report Authoring CLI 0.5.0",
+    "command": "powerbi-report-author validate powerbi/native/Pulse360.pbip --format json",
+    "schema_validation_enabled": true,
+    "result": {
+      "data": {
+        "result": "succeeded",
+        "errorCount": 0,
+        "warningCount": 0,
+        "reportPath": "Pulse360.Report"
+      }
+    }
+  },
+  "semantic_model_manifest_schema": {
+    "status": "passed",
+    "official_schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json"
+  },
+  "model_structure_and_data_parity": {
+    "status": "passed",
+    "method": "Static native metadata and exact embedded-source parity checks; no DAX/M evaluation",
+    "native_tables": 14,
+    "native_column_count": 50,
+    "native_measures": 65,
+    "native_relationships": 15,
+    "matched_embedded_core_csvs": 8,
+    "row_counts": {
+      "dim_date": 61,
+      "dim_hour": 24,
+      "dim_language": 4,
+      "dim_channel": 3,
+      "fact_visitor": 85000,
+      "fact_booking": 10500,
+      "fact_payment": 6176,
+      "fact_capacity": 5856,
+      "CapacityPct": 21,
+      "FillPct": 21,
+      "FunnelStage": 5,
+      "TransitionStage": 5,
+      "ScenarioStage": 2,
+      "Pulse Measures": 1
+    },
+    "embedded_csv_sha256": {
+      "dim_date": "e1a3c468e8aff69a35e91f5ac01ec5e7b4f2c25186d50e1ba489e723b07c537c",
+      "dim_hour": "702e64473cc92a544511a7c62139a9744aa168e4eeba0a3c80db96abfbc5ca98",
+      "dim_language": "fcfac8f4f74a642ef88d02266c3e3e34d3ec1974c85b3cf2f1f15d0e17fba82f",
+      "dim_channel": "9f16c226df11850e4b530f79f03b4b757f3ce6424bd2139f214032d08612c58d",
+      "fact_visitor": "801f8695857265bc466c5da5001a5b8601ce83d8caf2c54c2a2b8264f03ec6e5",
+      "fact_booking": "c279626b9655dac87f6b9ea5834e308f84d0d747ab19ea069436ea105c503063",
+      "fact_payment": "ae8d288dbdc55fbd17102e3f055f765da376d302fffcb2e780b888c4b1bda7fd",
+      "fact_capacity": "afac86ae98b1e1e17fb628febd0aa822eefaedb0ab19469b9a23ce1caa37b5dc",
+      "CapacityPct": "fda068345d988e19ab36cae8d7595708ed39d383cd635b5bd589b3df06b12b6a",
+      "FillPct": "fda068345d988e19ab36cae8d7595708ed39d383cd635b5bd589b3df06b12b6a",
+      "FunnelStage": "7970ad62c2256798843834be0a5cb87ee11d568e16951941ce19ffb378888b01",
+      "TransitionStage": "60c5581c03607a20bf7b26646464c3b016f18792e78f4d8adaa862dd0b9e16aa",
+      "ScenarioStage": "f5e3d0581e27ab7a09d74230acd3a7d2bd54ad85e6fd616a8a2851b61c9f6c55",
+      "Pulse Measures": "879fc17d85e694a831064fa100554cb6742a658932aec7b88501900e15db7012"
+    },
+    "report_pages": 5,
+    "report_visuals": 66,
+    "valid_projection_references": 99,
+    "matched_cube_cells": 576,
+    "monthly_expected_measure_results": {
+      "2026-10": {
+        "visitors": 35000,
+        "registrations": 8000,
+        "requests": 4500,
+        "accepted": 3800,
+        "completed": 3200,
+        "cancelled": 480,
+        "late_cancelled": 120,
+        "unaccepted": 700,
+        "wait_count": 3800,
+        "wait_sum_sec": 1239183,
+        "gross": 160000,
+        "refunds": 2775,
+        "net": 157225,
+        "acceptance_rate": 0.8444444444444444
+      },
+      "2026-11": {
+        "visitors": 50000,
+        "registrations": 12000,
+        "requests": 6000,
+        "accepted": 3500,
+        "completed": 2800,
+        "cancelled": 480,
+        "late_cancelled": 220,
+        "unaccepted": 2500,
+        "wait_count": 3500,
+        "wait_sum_sec": 1660284,
+        "gross": 140000,
+        "refunds": 4550,
+        "net": 135450,
+        "acceptance_rate": 0.5833333333333334
+      }
+    },
+    "scenario_expected_20_pct_capacity_60_pct_fill": {
+      "baseline_slots": 5203,
+      "recovered": 593.96,
+      "incremental_completed": 475.168,
+      "incremental_gross": 23758.4
+    },
+    "power_bi_desktop_opened": false,
+    "dax_engine_executed": false,
+    "m_engine_executed": false
+  },
+  "desktop_web_dashboard": {
+    "url": "https://leelasaivenkat.github.io/pulse360-business-intelligence/",
+    "actual_live_desktop_browser_verified": true,
+    "observations": [
+      "All 5 web pages navigated",
+      "Telugu 18:00 filter: 20 accepted / 128 requests = 15.6%, accepted wait 14.2 min",
+      "Financials: gross 140000, refunds 4550, net 135450",
+      "Scenario default capacity 20% uplift: incremental gross 23758; setting 0%: 0",
+      "Reset and downloaded CSV contents verified",
+      "Desktop visuals inspected; no screenshot file saved or claimed"
+    ],
+    "mobile_visuals_verified": false
+  }
+}

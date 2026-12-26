@@ -1,6 +1,8 @@
 # Power BI Desktop handoff
 
-**Status:** source measures, typed import queries and completed eight-table dataset are provided. Power BI Desktop (Windows) is unavailable in the build environment. No native PBIX/PBIP is claimed, no fake PBIX is included, and DAX has **not** been executed in Desktop. SQL and independent Python/JavaScript expectations are verified; use this handoff to build and reconcile the native report.
+**Native project ready for Windows verification:** [Download the complete native PBIP/PBIR project ZIP](native-pulse360.zip), extract the entire folder, open Pulse360.pbip in the latest free Power BI Desktop on Windows, click Home → Refresh, verify the five native pages and DAX parity queries, then File → Save as → PBIX. The entire synthetic dataset is embedded in native M partitions, with no filesystem path or credentials. Microsoft Power BI Report Authoring CLI 0.5.0 returned zero errors and zero warnings. Fourteen tables, 65 DAX measures, 15 active relationships and 66 visual definitions are included. Native Windows Desktop runtime / DAX execution have not been verified, and no PBIX binary is claimed; see [native validation summary](native-validation.json).
+
+The following manual CSV and DAX handoff remains useful for learning, modifying or rebuilding the semantic model from scratch.
 
 1. On Windows, extract [powerbi-demo-import.zip](../data/powerbi-demo-import.zip) or regenerate using **python -m src.pipeline** and locate build/powerbi/.
 2. In Desktop: Get data → Transform data → Manage parameters → New text parameter **FolderPath** with trailing slash/backslash. Add eight blank queries using the matching blocks in [powerquery.m](powerquery.m). Confirm null accepted waits stay blank and integer currency precision. Close & apply.
