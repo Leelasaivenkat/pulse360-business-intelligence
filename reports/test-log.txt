@@ -1,0 +1,28 @@
+test_booking_and_payment_reconciliation (test_pipeline.BuiltDatasetTests.test_booking_and_payment_reconciliation) ... ok
+test_cross_month_events_keep_cohort (test_pipeline.BuiltDatasetTests.test_cross_month_events_keep_cohort) ... ok
+test_exact_funnel (test_pipeline.BuiltDatasetTests.test_exact_funnel) ... ok
+test_star_relationships_and_integrity (test_pipeline.BuiltDatasetTests.test_star_relationships_and_integrity) ... ok
+test_transport_duplicates (test_pipeline.BuiltDatasetTests.test_transport_duplicates) ... ok
+test_accepted_cannot_exceed_slots (test_pipeline.InputTests.test_accepted_cannot_exceed_slots) ... ok
+test_bad_header (test_pipeline.InputTests.test_bad_header) ... ok
+test_conflicting_id_rejected (test_pipeline.InputTests.test_conflicting_id_rejected) ... ok
+test_duplicate_capacity (test_pipeline.InputTests.test_duplicate_capacity) ... ok
+test_empty_file (test_pipeline.InputTests.test_empty_file) ... ok
+test_exact_retry_idempotent (test_pipeline.InputTests.test_exact_retry_idempotent) ... ok
+test_happy_path (test_pipeline.InputTests.test_happy_path) ... ok
+test_invalid_date (test_pipeline.InputTests.test_invalid_date) ... ok
+test_late_cancel_threshold (test_pipeline.InputTests.test_late_cancel_threshold) ... ok
+test_missing_booking_id (test_pipeline.InputTests.test_missing_booking_id) ... ok
+test_missing_capacity_for_request (test_pipeline.InputTests.test_missing_capacity_for_request) ... ok
+test_refund_before_capture (test_pipeline.InputTests.test_refund_before_capture) ... ok
+test_refund_exceeds_capture (test_pipeline.InputTests.test_refund_exceeds_capture) ... ok
+test_rejected_cannot_complete (test_pipeline.InputTests.test_rejected_cannot_complete) ... ok
+test_request_outside_cohort_hour (test_pipeline.InputTests.test_request_outside_cohort_hour) ... ok
+test_request_without_registration (test_pipeline.InputTests.test_request_without_registration) ... ok
+test_small_end_to_end_sql (test_pipeline.InputTests.test_small_end_to_end_sql) ... ok
+test_unknown_language (test_pipeline.InputTests.test_unknown_language) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.020s
+
+OK

@@ -1,0 +1,59 @@
+{
+  "canonical_events": 139476,
+  "duplicate_transport_rows": 300,
+  "raw_events": 139776,
+  "visitor_rows": 85000,
+  "sql_python_matching_cells": 576,
+  "foreign_key_violations": 0,
+  "late_cancellations_across_month_boundary": 21,
+  "refunds_across_month_boundary": 11,
+  "monthly": {
+    "2026-10": {
+      "visitors": 35000,
+      "registrations": 8000,
+      "requests": 4500,
+      "accepted": 3800,
+      "completed": 3200,
+      "cancelled": 480,
+      "late_cancelled": 120,
+      "unaccepted": 700,
+      "wait_count": 3800,
+      "wait_sum_sec": 1239183,
+      "gross": 160000,
+      "refunds": 2775,
+      "net": 157225,
+      "acceptance_rate": 0.8444444444444444,
+      "completion_rate_given_acceptance": 0.8421052631578947,
+      "avg_accept_wait_min": 5.435013157894737
+    },
+    "2026-11": {
+      "visitors": 50000,
+      "registrations": 12000,
+      "requests": 6000,
+      "accepted": 3500,
+      "completed": 2800,
+      "cancelled": 480,
+      "late_cancelled": 220,
+      "unaccepted": 2500,
+      "wait_count": 3500,
+      "wait_sum_sec": 1660284,
+      "gross": 140000,
+      "refunds": 4550,
+      "net": 135450,
+      "acceptance_rate": 0.5833333333333334,
+      "completion_rate_given_acceptance": 0.8,
+      "avg_accept_wait_min": 7.9061142857142865
+    }
+  },
+  "synthetic": true,
+  "generation": {
+    "raw_events": 139776,
+    "canonical_events": 139476,
+    "duplicate_transport_rows": 300,
+    "capacity_rows": 5856,
+    "seed": 20261226
+  },
+  "power_bi_desktop_executed": false,
+  "validated_engine": "SQLite + independent Python reducer",
+  "dax_note": "DAX definitions provided, source measure totals independently checked; desktop execution not verified."
+}

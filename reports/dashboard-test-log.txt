@@ -1,0 +1,3 @@
+PASS: all 2500 page/filter render combinations, reconciliation and scenario bounds.
+Scenario: {"slots":5203,"additionalSlots":1040.6000000000001,"recovered":593.9600000000002,"newAcceptance":0.6823266666666666,"completed":3275.168,"incrementalGross":23758.400000000005,"totalGross":163758.4}
+PASS: simulated DOM event wiring for navigation, language filter, slider and reset; not browser pixels.

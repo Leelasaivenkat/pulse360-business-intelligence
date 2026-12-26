@@ -1,0 +1,53 @@
+{
+  "canonical_events": 25,
+  "duplicate_transport_rows": 0,
+  "raw_events": 25,
+  "visitor_rows": 6,
+  "sql_python_matching_cells": 6,
+  "foreign_key_violations": 0,
+  "late_cancellations_across_month_boundary": 0,
+  "refunds_across_month_boundary": 0,
+  "monthly": {
+    "2026-10": {
+      "visitors": 6,
+      "registrations": 5,
+      "requests": 4,
+      "accepted": 3,
+      "completed": 2,
+      "cancelled": 0,
+      "late_cancelled": 1,
+      "unaccepted": 1,
+      "wait_count": 3,
+      "wait_sum_sec": 493,
+      "gross": 100,
+      "refunds": 50,
+      "net": 50,
+      "acceptance_rate": 0.75,
+      "completion_rate_given_acceptance": 0.6666666666666666,
+      "avg_accept_wait_min": 2.738888888888889
+    },
+    "2026-11": {
+      "visitors": 0,
+      "registrations": 0,
+      "requests": 0,
+      "accepted": 0,
+      "completed": 0,
+      "cancelled": 0,
+      "late_cancelled": 0,
+      "unaccepted": 0,
+      "wait_count": 0,
+      "wait_sum_sec": 0,
+      "gross": 0,
+      "refunds": 0,
+      "net": 0,
+      "acceptance_rate": null,
+      "completion_rate_given_acceptance": null,
+      "avg_accept_wait_min": null
+    }
+  },
+  "synthetic": true,
+  "generation": {},
+  "power_bi_desktop_executed": false,
+  "validated_engine": "SQLite + independent Python reducer",
+  "dax_note": "DAX definitions provided, source measure totals independently checked; desktop execution not verified."
+}
