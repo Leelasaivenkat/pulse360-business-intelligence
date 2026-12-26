@@ -23,7 +23,7 @@ A fictional marketplace wants reliable management reporting over two booking coh
 3. **Warehouse.** sql/schema.sql creates conformed dimensions and normalized facts. sql/transform.sql collapses stages, computes accepted/disposition wait seconds with timestamp difference; foreign key and integrity checks run. Payment records remain one row per money movement.
 4. **Aggregate.** sql/kpis.sql uses three CTEs at the same grain and left-joins the request and payment metrics to visitor cohorts. Independent Python calculations use event sets and timestamp differences, then compare every cell's counts/amounts exactly.
 5. **Serve.** The browser file embeds the month × hour × language × channel cube and month × hour × language capacity cube. It sums additive measures and recomputes rates; it never averages ratios from aggregated cells. No browser network connection is needed.
-6. **Power BI.** Export eight typed CSV facts/dimensions. Single-direction relationships are specified, with reusable M and DAX. Desktop execution remains pending; SQL/Python totals are its acceptance oracle.
+6. **Power BI.** Export eight typed CSV facts/dimensions. The native PBIP package embeds those identical CSV bytes in compressed native M partitions, with 15 active single-direction relationships, helper/parameter tables and reusable DAX. The official PBIR validator and independent source checks pass. Desktop execution remains pending; SQL/Python totals are its acceptance oracle.
 
 ## Design trade-offs
 
@@ -32,7 +32,7 @@ A fictional marketplace wants reliable management reporting over two booking coh
 - **Cohort timestamp instead of payment month.** Supports funnel conversion across delayed events, but a finance team may require a cash-event-date view alongside the booking cohort. Not GAAP/Ind AS accounting.
 - **Shared staffing slots.** A listener can service either acquisition channel, so allocating the same slots across each channel would duplicate capacity. Scenario disables when filtering a single channel.
 - **No guessed accept-rate correlation.** Capacity and accepted values are composed to illustrate a hypothetical bottleneck; do not claim a statistical causal relationship.
-- **Offline HTML plus Power BI source.** A useful runnable artifact on Mac/Linux; native report must be created and independently measured in Windows Power BI Desktop.
+- **Live web HTML plus native Power BI source.** A useful runnable artifact on Mac/Linux; native report must be created and independently measured in Windows Power BI Desktop.
 - **No secrets/security theater.** Static fictional data requires no identity provider. Real data would need consent/retention, authentication, authorization, audit, row-level BI security and privacy design. Do not load real records into this portfolio.
 
 ## Extending to production

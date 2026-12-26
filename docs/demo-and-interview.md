@@ -37,5 +37,5 @@ Follow the same booking ID in both fact tables: one completed booking, one captu
 2. Execute SQL CTEs in sql/kpis.sql; compare one aggregate row with manual event counts.
 3. Add a duplicate event to the miniature fixture, rerun; amend the duplicate (same ID, changed value), confirm rejection.
 4. Open HTML, use filters and scenario; explain the three important denominators.
-5. Rebuild the eight-table model on Windows in Power BI Desktop; compare DAX outputs with the supplied golden CSV before claiming PBIX proficiency.
+5. Extract the native Power BI ZIP on Windows, open its PBIP, refresh and compare DAX outputs with the supplied golden CSV before saving a real PBIX. Rebuild an import/query or visual yourself to demonstrate learning.
 6. Make a small documented enhancement yourself (additional cohort comparison or independently observed capacity measure), retest, record your contribution in Git history accurately.

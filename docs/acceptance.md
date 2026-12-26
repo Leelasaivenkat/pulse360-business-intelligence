@@ -18,11 +18,13 @@ Verified on Python 3.12.16, SQLite (Python standard library), Node 24.24.0. A fu
 | All browser page/filter combinations render valid HTML strings, no NaN/Infinity | PASS: 2,500 combinations in Node |
 | DOM event wiring: navigation, language, slider, reset | PASS in a minimal simulated DOM contract, not actual browser pixels |
 | Scenario recovered ≤ unaccepted, zero lift = zero recovery, monotonic capacity assumption | PASS |
-| Power BI native PBIX and DAX execution | NOT EXECUTED: Windows Power BI Desktop not available |
+| Actual public live desktop browser | PASS: all 5 pages, Telugu 18:00 acceptance 20/128 = 15.6% / accepted wait 14.2 min; November gross ₹140,000, refunds ₹4,550, net ₹135,450; scenario 20% default +₹23,758 then 0% → ₹0; reset and downloaded CSV verified; desktop visuals inspected |
+| Native PBIP/PBIR source static validation | PASS: Microsoft Power BI Report Authoring CLI 0.5.0, 0 errors and 0 warnings; semantic source, references and all 576 cells independently checked |
+| Power BI native PBIX / DAX and M runtime | NOT EXECUTED: Windows Power BI Desktop not available; source package and query parity instructions provided |
 | Live PostgreSQL integration | NOT EXECUTED: no database server in environment |
-| Real browser rendering, visual viewport inspection, screenshot, video | NOT EXECUTED: usable local Chromium executable unavailable; cloud browser blocked local-file URL |
+| Mobile viewport / screen recording / native Power BI screenshots | NOT EXECUTED. Desktop web visuals inspected on the live GitHub Pages site; no screenshot file or video is claimed. |
 
-The included [validation JSON](../reports/validation.json), [Python test log](../reports/test-log.txt) and [dashboard test log](../reports/dashboard-test-log.txt) are the recorded outputs. DAX source in powerbi/ is supplied for Desktop implementation; SQL and independent Python verify its intended measure semantics, not actual Desktop evaluation. The executive summary SVG is a computed static figure, **not a screenshot of the web or Power BI reports.**
+The included [validation JSON](../reports/validation.json), [Python test log](../reports/test-log.txt) and [dashboard test log](../reports/dashboard-test-log.txt) are the recorded outputs. The native PBIP/PBIR project and DAX source are supplied; SQL and independent Python verify intended measure semantics, not actual Desktop evaluation. The executive summary SVG is a computed static figure, **not a screenshot of the web or Power BI reports.**
 
 ### Deliberate negative tests
 
@@ -34,4 +36,4 @@ The small test fixture exercises explicit errors: invalid date, conflicting tran
     python -m unittest discover -s tests -v
     node tests/test_dashboard.mjs
 
-No independent user-acceptance sign-off has occurred. The prospective reviewer should run the walkthrough, visually verify mobile/desktop layout and export, and sign off before treating it as a production-ready report.
+No independent user-acceptance sign-off has occurred. The desktop browser walkthrough and CSV export were verified live; the prospective reviewer should verify mobile rendering, native Desktop pages and independent use. The project is not a production deployment.
