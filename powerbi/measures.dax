@@ -1,0 +1,48 @@
+// Create these as individual measures in Power BI Desktop, not calculated columns.
+// CSV import is typed via powerquery.m. See README.md for relationships.
+// Source definitions: not executed in Power BI Desktop in this environment.
+Visitors = COALESCE(DISTINCTCOUNT(fact_visitor[visitor_id]), 0)
+Registrations = COALESCE(SUM(fact_visitor[registered]), 0)
+Booking Requests = COALESCE(COUNTROWS(fact_booking), 0)
+Accepted Bookings = COALESCE(SUM(fact_booking[accepted]), 0)
+Completed Sessions = COALESCE(SUM(fact_booking[completed]), 0)
+Unaccepted Requests = [Booking Requests] - [Accepted Bookings]
+Cancelled After Acceptance = COALESCE(SUM(fact_booking[cancelled]), 0)
+Late Cancellations = COALESCE(SUM(fact_booking[late_cancelled]), 0)
+Accepted Not Completed = [Accepted Bookings] - [Completed Sessions]
+Registration Rate = DIVIDE([Registrations], [Visitors])
+Request Rate = DIVIDE([Booking Requests], [Registrations])
+Acceptance Rate = DIVIDE([Accepted Bookings], [Booking Requests])
+Completion Rate Given Acceptance = DIVIDE([Completed Sessions], [Accepted Bookings])
+Visit to Completion Rate = DIVIDE([Completed Sessions], [Visitors])
+Average Accepted Wait Minutes = DIVIDE(AVERAGE(fact_booking[accept_wait_sec]), 60)
+Gross Receipts = COALESCE(CALCULATE(SUM(fact_payment[amount_inr]), fact_payment[payment_type] = "capture"), 0)
+Refund Credits = COALESCE(CALCULATE(SUM(fact_payment[amount_inr]), fact_payment[payment_type] = "refund"), 0)
+Net Collections = [Gross Receipts] - [Refund Credits]
+Gross Per Completed = DIVIDE([Gross Receipts], [Completed Sessions])
+Capture Reconciliation = [Gross Receipts] - 50 * [Completed Sessions]
+Outcome Reconciliation = [Booking Requests] - [Unaccepted Requests] - [Completed Sessions] - [Cancelled After Acceptance] - [Late Cancellations]
+// dim_channel has no relationship to fact_capacity; supply remains all-channel.
+Shared Available Slots = COALESCE(SUM(fact_capacity[slots]), 0)
+Pool Utilization = IF(ISFILTERED(dim_channel[channel]), BLANK(), DIVIDE([Accepted Bookings], [Shared Available Slots]))
+// Create two disconnected calculated tables (Modeling > New Table):
+// CapacityPct = GENERATESERIES(0,100,5)
+// FillPct = GENERATESERIES(0,100,5)
+Capacity Uplift Fraction = DIVIDE(SELECTEDVALUE(CapacityPct[Value], 20), 100)
+Incremental Fill Fraction = DIVIDE(SELECTEDVALUE(FillPct[Value], 60), 100)
+Scenario Additional Slots = IF(ISFILTERED(dim_channel[channel]) || NOT(HASONEVALUE(dim_date[month])), BLANK(), [Shared Available Slots] * [Capacity Uplift Fraction])
+Scenario Recovered Requests =
+IF(
+    ISFILTERED(dim_channel[channel]) || NOT(HASONEVALUE(dim_date[month])),
+    BLANK(),
+    SUMX(
+        SUMMARIZE(fact_capacity, dim_date[month], dim_hour[hour], dim_language[language]),
+        VAR ExtraSlotsFilled = CALCULATE([Shared Available Slots]) * [Capacity Uplift Fraction] * [Incremental Fill Fraction]
+        VAR Unaccepted = CALCULATE([Unaccepted Requests])
+        RETURN MIN(Unaccepted, ExtraSlotsFilled)
+    )
+)
+Scenario Incremental Completions = IF(ISBLANK([Scenario Recovered Requests]), BLANK(), [Scenario Recovered Requests] * COALESCE([Completion Rate Given Acceptance],0))
+Scenario Acceptance Rate = IF(ISBLANK([Scenario Recovered Requests]), BLANK(), DIVIDE([Accepted Bookings] + [Scenario Recovered Requests], [Booking Requests]))
+Scenario Incremental Gross = 50 * [Scenario Incremental Completions]
+Scenario Total Gross = IF(ISBLANK([Scenario Recovered Requests]), BLANK(), [Gross Receipts] + [Scenario Incremental Gross])
