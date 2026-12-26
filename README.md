@@ -6,7 +6,9 @@ Pulse360 is an end-to-end, reproducible business analytics case study. It traces
 
 ![Computed executive summary from the generated dataset; not a dashboard screenshot](reports/executive-summary.svg)
 
-> **Working offline demo:** download [index.html](index.html) and open it in a browser. No server, accounts, internet, SDK, API key or external JavaScript needed. The five pages use the same verified SQL aggregate cube; filters, scenario inputs and CSV exports work offline. This is not a native Power BI report. The [Power BI Desktop handoff](powerbi/README.md) contains import-ready facts, typed queries, 30+ DAX measures and a five-page build specification.
+> **[Open the live interactive dashboard](https://leelasaivenkat.github.io/pulse360-business-intelligence/).** You can also download [index.html](index.html) and run it offline with no server, account, internet, SDK, API key or external JavaScript. The five pages use the same verified SQL aggregate cube.
+>
+> **[Download the native Power BI Project ZIP](powerbi/native-pulse360.zip).** This contains a genuine Microsoft PBIP/PBIR project, full embedded synthetic dataset, TMSL semantic model, five native pages, 65 DAX measures and 15 relationships. The Microsoft CLI returned zero errors/warnings for static report validation. Open, refresh and save PBIX using the free Windows Desktop application; see [instructions](powerbi/README.md). Native Desktop execution and visual rendering have not yet been verified.
 
 ## Business problem
 
@@ -39,7 +41,7 @@ Management notices that visitors grew 42.9%, but gross receipts declined 12.5%. 
 - Effective cohort attribution: 21 late cancellations and 11 refunds happen after the original booking month boundary; they remain attributed to the originating cohort.
 - Data-quality checks reject invalid dates, inconsistent dimensions, impossible funnel transitions, duplicate booking ownership, over-refunds and slots below accepted counts.
 - SQL reconciles payment and funnel facts at separate grains. An independently implemented Python reducer matches all 576 month/hour/language/channel cells.
-- 23 Python tests and 2,500 dashboard page/filter render combinations, plus simulated DOM event wiring for nav, slicers, slider and reset (not a real browser rendering engine). See [test evidence](docs/acceptance.md).
+- 23 Python tests and 2,500 dashboard page/filter rendering combinations, plus simulated DOM event wiring. Actual live desktop browser testing also passed all five pages, Telugu 18:00 filter (20/128 accepted, 15.6%; 14.2-minute accepted wait), financial reconciliation, scenario 20% → ₹23,758 additional gross / 0% → ₹0, reset and downloaded CSV contents. See [test evidence](docs/acceptance.md).
 
 ## Demo in two minutes
 
@@ -90,6 +92,6 @@ Deep dive: [architecture](docs/architecture.md), [SQL KPI query](sql/kpis.sql), 
 
 This is a new AI-assisted portfolio demonstration built to the owner's requested project specification, with synthetic records only. It must not be represented as previous employer work, a production application, independently authored historical experience, or real business metrics. The owner should run it, inspect the queries/logic, modify one scenario, and be ready to explain the decisions before presenting it as their own learned contribution.
 
-SQLite and portable HTML are validated. A PostgreSQL deployment path is documented but not run. Power BI Desktop on Windows is needed to create and validate a native PBIX; this package does not fake that artifact. The environment lacked a usable local Chromium binary and the cloud browser refused local-file URLs, so automated JS behavior was tested but actual browser pixel/mobile verification and a screen recording remain to be completed. There is no real payment gateway, customer data, staffing roster, authentication, accounting advice or profitability/cost model.
+SQLite, portable HTML and the live desktop-browser dashboard are validated. A PostgreSQL deployment path is documented but not run. Native PBIP/PBIR project source has been generated and schema-validated; Windows Power BI Desktop is needed to open, refresh, check the visual pages and save a real PBIX. No PBIX binary is fabricated. Mobile visual checks and a screen recording remain to be completed. There is no real payment gateway, customer data, staffing roster, authentication, accounting advice or profitability/cost model.
 
 Next steps: measure real demand against independently captured slot supply; model multi-request users and multi-touch cohorts; add timezone handling and event-time dashboards; implement a controlled capacity experiment; validate Power BI Desktop/PBIX and optional PostgreSQL deployment.
