@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse360 | Booking intelligence</title>
+<style>
+:root{--navy:#112936;--ink:#172e3a;--muted:#586f7a;--paper:#f2f5f4;--white:#fff;--line:#dde6e6;--teal:#137e70;--teal-light:#def2ec;--gold:#b46d13;--red:#b0473c;--blue:#547b90;--shadow:0 8px 28px #223a4410}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+button,select,input{font:inherit}button,select{cursor:pointer}a{color:var(--teal)}:focus-visible{outline:3px solid #dfab4d;outline-offset:3px}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.rail{background:var(--navy);color:#dbebed;padding:32px 18px;display:flex;flex-direction:column;gap:30px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{background:#228c7b;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:23px;font-weight:700;color:#fff}.brand strong{color:#fff;font-size:23px;letter-spacing:-.8px;display:block;line-height:1}.brand small{color:#a9c4ca;font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.rail .caption{font-size:10px;letter-spacing:1.3px;color:#a1bbc2;font-weight:800;margin:0 12px 10px;text-transform:uppercase}.rail nav{display:grid;gap:4px}.rail nav button{border:0;text-align:left;padding:12px 11px;background:transparent;color:#c8dde2;border-radius:9px;font-weight:550;display:flex;gap:10px;align-items:center}
+.rail nav button:hover{background:#294654}.rail nav button.active{background:#294b50;color:#fff;border-left:3px solid #54c8b4;padding-left:8px}.num{opacity:.65;font-size:11px;letter-spacing:1px}.rail-foot{margin-top:auto;padding:14px 11px;border-top:1px solid #38525e;color:#b9cdd1;font-size:12px}.rail-foot b{color:#fff}
+main{padding:25px 30px 40px;max-width:1550px;min-width:0;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:16px}.badge{display:inline-flex;gap:7px;align-items:center;background:#e4f4ee;color:#205f50;border-radius:24px;padding:6px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:750}.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#278570}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:1.4px;color:var(--teal);font-weight:800}.hero h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:-1.4px;line-height:1.1;margin:6px 0 8px;font-weight:750}.hero p{margin:0;color:var(--muted);max-width:690px}.ghost{border:1px solid #cddbdc;background:#fff;color:var(--ink);padding:9px 12px;border-radius:7px;font-weight:650;white-space:nowrap}
+.filter{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:13px 15px;margin-bottom:20px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}.field{display:grid;gap:4px;min-width:135px}.field label{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.7px}.field select{border:1px solid #cfdddd;border-radius:6px;background:#fbfcfc;padding:8px 10px;color:var(--ink)}.filter .meta{margin-left:auto;font-size:12px;color:var(--muted);align-self:center}.filter button{font-size:12px;padding:8px 12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.card{padding:17px 17px 15px;min-height:130px}.card .metric{color:var(--muted);font-weight:700;font-size:12px}.card .value{display:block;font-size:clamp(24px,3vw,33px);font-weight:770;letter-spacing:-1px;margin:6px 0 5px;line-height:1.15}.delta{font-size:12px;font-weight:750}.up{color:var(--teal)}.down{color:var(--red)}.neutral{color:var(--muted)}.card .prev{font-size:11px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.panel{padding:19px;min-width:0}.panel h2{font-size:17px;letter-spacing:-.3px;margin:0 0 3px}.sub{color:var(--muted);font-size:12px;margin:0 0 14px}.panel h3{font-size:14px;margin:12px 0 8px}.note{background:#e8f4ef;border:1px solid #cee6db;border-radius:9px;padding:13px 15px;margin:0 0 16px;display:flex;align-items:flex-start;gap:11px;color:#275e53}.note strong{display:block;font-weight:800}.note p{margin:3px 0 0;font-size:13px}.warning{background:#fdf4e5;border-color:#f2dfbc;color:#80551b}.small{font-size:12px;color:var(--muted)}.key{display:flex;gap:12px;font-size:11px;color:var(--muted);align-items:center;flex-wrap:wrap;margin-bottom:9px}.key span:before{content:"";width:9px;height:9px;display:inline-block;border-radius:2px;background:var(--key);margin-right:5px}
+.funnel{display:grid;gap:14px}.frow{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;align-items:center}.flabel{font-size:12px;font-weight:650}.lane{height:12px;background:#edf3f3;border-radius:4px;overflow:hidden;margin:4px 0;position:relative}.bar{height:100%;min-width:0;border-radius:4px}.fbar{display:grid;grid-template-columns:minmax(0,1fr) 61px;align-items:center;gap:8px}.fnum{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;font-weight:650}.loss{display:grid;gap:10px}.loss-item{display:flex;justify-content:space-between;padding:10px 12px;background:#f5f8f8;border-radius:7px;gap:8px}.loss-item strong{font-size:16px;color:var(--ink)}.loss-item span{font-size:12px;color:var(--muted);align-self:center}.stack{display:flex;height:16px;overflow:hidden;border-radius:5px;margin:14px 0 8px}.stack span{display:inline-block;height:100%}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th{text-align:left;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-size:10px;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:10px 8px;border-bottom:1px solid #eaf0f0;vertical-align:middle}td:not(:first-child),th:not(:first-child){text-align:right}tbody tr:last-child td{border:0}tr.highlight td{background:#eef7f4;color:#246353;font-weight:700}.mini{margin:6px 0 0;height:8px;background:#eaf0f0;border-radius:5px;overflow:hidden}.mini span{display:block;height:100%;background:var(--teal);border-radius:5px}
+.heat{display:grid;grid-template-columns:66px repeat(24,minmax(19px,1fr));gap:3px;min-width:710px;align-items:center}.heat-label{font-size:11px;color:var(--muted);font-weight:650}.heat-hour{font-size:9px;text-align:center;color:var(--muted)}.cell{height:26px;border-radius:4px;border:1px solid #d9e6e4;display:grid;place-items:center;font-size:10px;font-variant-numeric:tabular-nums;cursor:help}.heatwrap{overflow-x:auto;padding-bottom:8px}.legend{display:flex;gap:3px;align-items:center;margin-top:10px;color:var(--muted);font-size:11px}.swatch{height:10px;width:24px;border-radius:2px}.chart{width:100%;display:block;height:auto;overflow:visible}.chart text{font-family:inherit;fill:#526d79;font-size:11px}.chart .axis{stroke:#dce5e5}.chart .actual{stroke:var(--teal);fill:none;stroke-width:2.5}.chart .previous{stroke:#547b90;fill:none;stroke-width:2;stroke-dasharray:4 3}
+.control{display:grid;gap:4px;padding:13px 0;border-bottom:1px solid #e3ecea}.control:last-child{border:0}.ctl-head{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:13px}.ctl-head output{color:var(--teal);font-size:16px;font-weight:800}.control input{accent-color:var(--teal);width:100%}.control small{color:var(--muted);font-size:11px}.scenario-result{display:grid;gap:7px;margin-top:12px}.scenario-result div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;gap:8px}.scenario-result span{color:var(--muted);font-size:12px}.scenario-result b{font-size:16px;font-variant-numeric:tabular-nums}.scenario-result .big{font-size:25px;color:var(--teal)}
+.footer{font-size:11px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.sr{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.empty{padding:22px;color:var(--muted);text-align:center}.pill{font-size:10px;border-radius:4px;padding:3px 5px;background:#eef4f4;color:#456574;font-weight:700}
+@media(max-width:1050px){.shell{grid-template-columns:180px minmax(0,1fr)}main{padding:22px 18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.rail{padding:24px 12px}.brand{gap:7px}.brand strong{font-size:20px}}
+@media(max-width:700px){.shell{display:block}.rail{position:static;height:auto;padding:12px 12px 10px;gap:10px}.rail nav{display:flex;overflow:auto}.rail nav button{white-space:nowrap;padding:9px 10px;font-size:12px}.rail .caption,.rail-foot{display:none}.brand{padding:0}.brand-mark{height:30px;width:30px;border-radius:8px;font-size:17px}main{padding:16px 12px}.hero{align-items:flex-start;flex-direction:column}.hero h1{font-size:29px}.top{font-size:11px}.cards{gap:8px}.card{padding:12px;min-height:115px}.panel{padding:14px}.field{min-width:110px;flex:1}.filter .meta{margin-left:0;flex-basis:100%}.filter{gap:8px}.frow{grid-template-columns:80px minmax(0,1fr)}.hero .ghost{display:none}}
+@media print{.rail,.filter,.ghost{display:none}.shell{display:block}main{padding:0}.panel,.card{box-shadow:none}.top{margin:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="rail"><div class="brand"><div class="brand-mark" aria-hidden="true">∿</div><div><strong>Pulse360</strong><small>Decision intelligence</small></div></div>
+ <div><p class="caption">Analysis workspace</p><nav aria-label="Dashboard pages">
+ <button type="button" data-page="executive" class="active"><span class="num">01</span>Executive overview</button>
+ <button type="button" data-page="conversion"><span class="num">02</span>Conversion</button>
+ <button type="button" data-page="staffing"><span class="num">03</span>Staffing &amp; wait</button>
+ <button type="button" data-page="finance"><span class="num">04</span>Financials</button>
+ <button type="button" data-page="scenario"><span class="num">05</span>Scenario lab</button>
+ </nav></div>
+ <div class="rail-foot"><b>Fictional booking platform</b><br>Portfolio demonstration<br><br>Python + SQL · Cohort analytics<br>Portable offline interface<br><br>Leela Sai Venkat Vamupalli</div>
+ </aside>
+ <main><div class="top"><span>OPERATIONS / ANALYTICS / OCT–NOV 2026</span><span class="badge">Synthetic dataset</span></div>
+ <header class="hero"><div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="intro"></p></div><button class="ghost" id="export" type="button">↓ Export filtered KPIs</button></header>
+ <section class="filter" aria-label="Report filters">
+ <div class="field"><label for="language">Language</label><select id="language"><option value="all">All languages</option></select></div>
+ <div class="field"><label for="hour">Cohort hour (IST)</label><select id="hour"><option value="all">All hours</option></select></div>
+ <div class="field"><label for="channel">Acquisition channel</label><select id="channel"><option value="all">All channels</option></select></div>
+ <button class="ghost" id="reset" type="button">Reset</button><span class="meta" id="scope">Two-month cohort comparison · IST</span>
+ </section>
+ <div id="content" aria-live="polite"></div>
+ <footer class="footer"><span>Pulse360 • Synthetic case study • Cohort attribution by first visit/request hour</span><span>All currency INR • Gross basis before refunds • No production systems</span></footer>
+ </main>
+</div>
+<script>
+"use strict";
+const DATA=__PULSE360_DATA__;
+const keys=DATA.keys, measures=DATA.measure_columns, months=DATA.months;
+const COLORS={previous:"#7395a5",current:"#137e70",rejected:"#b76e36",cancelled:"#c4a56b",late:"#956844"};
+const PAGES={
+ executive:["01 / Executive overview","The traffic–revenue paradox","Follow two comparable cohorts from acquisition to paid completion. Identify exactly where the journey loses momentum."],
+ conversion:["02 / Conversion","Where bookings are lost","Compare stage-to-stage conversion and isolate what happens after customer intent."],
+ staffing:["03 / Staffing & wait","Demand, availability and delay","Inspect hour and language segments before making a staffing recommendation."],
+ finance:["04 / Financials","From completed sessions to net collections","Measure gross receipts and refunds separately; never count a refund as a second booking."],
+ scenario:["05 / Scenario lab","What could capacity unlock?","Change capacity and fill assumptions. This is a transparent sensitivity analysis, not a prediction."]
+};
+const state={page:"executive",language:"all",hour:"all",channel:"all",capacity:20,fill:60};
+const n=x=>Number(x).toLocaleString("en-IN",{maximumFractionDigits:0});
+const money=x=>"₹"+n(x);
+const pct=x=>x===null?"—":(x*100).toFixed(1)+"%";
+const min=x=>x===null?"—":x.toFixed(1)+" min";
+const ratio=(a,b)=>b?a/b:null;
+const fmtHour=h=>String(h).padStart(2,"0")+":00";
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+const zero=()=>Object.fromEntries(measures.map(k=>[k,0]));
+function meets(row,f){return (f.hour==="all"||Number(f.hour)===row[1])&&(f.language==="all"||f.language===row[2])&&(f.channel==="all"||f.channel===row[3]);}
+function summarize(month,f={}){
+ const filter={hour:"all",language:"all",channel:"all",...f},out=zero();
+ for(const row of DATA.cube)if(row[0]===month&&meets(row,filter))for(let i=0;i<measures.length;i++)out[measures[i]]+=row[i+4];
+ out.net=out.gross-out.refunds;out.acceptance=ratio(out.accepted,out.requests);
+ out.completion=ratio(out.completed,out.accepted);out.wait=ratio(out.wait_sum_sec,out.wait_count*60);
+ return out;
+}
+function capacity(month,f={}){
+ const {hour="all",language="all"}=f;return DATA.capacity.filter(r=>r[0]===month&&(hour==="all"||Number(hour)===r[1])&&(language==="all"||language===r[2])).reduce((s,r)=>s+r[3],0);
+}
+function scenario(f,capacityPct,fillPct){
+ const m=months[1], baseline=summarize(m,f), slots=capacity(m,f);
+ if(f.channel&&f.channel!=="all")return {disabled:true};
+ const uplift=clamp(Number(capacityPct),0,100)/100,fill=clamp(Number(fillPct),0,100)/100;
+ let recovered=0;
+ for(const row of DATA.capacity){if(row[0]!==m||(f.hour!=="all"&&Number(f.hour)!==row[1])||(f.language!=="all"&&f.language!==row[2]))continue;
+ const item=summarize(m,{hour:String(row[1]),language:row[2],channel:"all"});
+ recovered+=Math.min(item.unaccepted,row[3]*uplift*fill);}
+ const completion=baseline.completion??0,extraCompleted=recovered*completion;
+ return {disabled:false,baseline,slots,extraSlots:slots*uplift,recovered,extraCompleted,
+ newAccepted:baseline.accepted+recovered,newAcceptance:ratio(baseline.accepted+recovered,baseline.requests),
+ newCompleted:baseline.completed+extraCompleted,newGross:baseline.gross+extraCompleted*50,extraGross:extraCompleted*50};
+}
+function delta(a,b,mode="percent"){
+ if(a===null||b===null)return ["—","neutral"];
+ if(mode==="pp"){let d=(a-b)*100;return [(d>=0?"+":"")+d.toFixed(1)+" pp",d>0?"up":d<0?"down":"neutral"];}
+ if(!b)return ["—","neutral"];let d=(a-b)/b*100;return [(d>=0?"+":"")+d.toFixed(1)+"%",d>0?"up":d<0?"down":"neutral"];
+}
+function card(label,value,prev,{format=n,mode="percent",invert=false}={}){
+ let [change,cls]=delta(value,prev,mode);if(invert)cls=cls==="up"?"down":cls==="down"?"up":cls;
+ return '<article class="card"><span class="metric">'+label+'</span><span class="value">'+format(value)+'</span><div class="delta '+cls+'">'+change+' vs October</div><div class="prev">October: '+format(prev)+'</div></article>';
+}
+function note(title,body,warning=false){return '<div class="note'+(warning?' warning':'')+'"><span aria-hidden="true">'+(warning?'!':'↳')+'</span><div><strong>'+title+'</strong><p>'+body+'</p></div></div>';}
+function panel(title,sub,body){return '<section class="panel"><h2>'+title+'</h2><p class="sub">'+sub+'</p>'+body+'</section>';}
+function table(headers,rows,highlight=-1){return '<div class="table-wrap"><table><thead><tr>'+headers.map(s=>'<th scope="col">'+s+'</th>').join("")+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===highlight?' class="highlight"':'')+'>'+r.map(s=>'<td>'+s+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
+function funnel(a,b){
+ const labels=[["Visitors","visitors"],["Registered","registrations"],["Requested","requests"],["Accepted","accepted"],["Completed","completed"]];
+ const max=Math.max(a.visitors,b.visitors,1);
+ return '<div class="key"><span style="--key:'+COLORS.previous+'">October</span><span style="--key:'+COLORS.current+'">November</span></div><div class="funnel">'+labels.map(([label,k])=>'<div class="frow"><div class="flabel">'+label+'</div><div>'+[[a[k],COLORS.previous],[b[k],COLORS.current]].map(([x,c])=>'<div class="fbar"><div class="lane"><div class="bar" style="width:'+(100*x/max)+'%;background:'+c+'"></div></div><span class="fnum">'+n(x)+'</span></div>').join("")+'</div></div>').join("")+'</div>';
+}
+function loss(b){
+ let total=b.requests||1, rows=[["Unaccepted / rejected",b.unaccepted,COLORS.rejected],["Cancelled after acceptance",b.cancelled,COLORS.cancelled],["Late cancelled",b.late_cancelled,COLORS.late],["Completed",b.completed,COLORS.current]];
+ return '<div class="stack" aria-label="Request outcomes">'+rows.map(([l,x,c])=>'<span title="'+l+': '+n(x)+'" style="width:'+(100*x/total)+'%;background:'+c+'"></span>').join("")+'</div><div class="loss">'+rows.map(([l,x,c])=>'<div class="loss-item"><span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+c+';margin-right:6px"></span>'+l+'</span><strong>'+n(x)+'</strong></div>').join("")+'</div><p class="small">All '+n(b.requests)+' requests are accounted for. Cancellation categories are mutually exclusive.</p>';
+}
+function comparison(a,b){
+ let defs=[["Visit → register","registrations","visitors"],["Register → request","requests","registrations"],["Request → accept","accepted","requests"],["Accept → complete","completed","accepted"],["Visit → complete","completed","visitors"]];
+ return table(["Transition","October","November","Change"],defs.map(([l,num,den])=>{let x=ratio(a[num],a[den]),y=ratio(b[num],b[den]),[d,c]=delta(y,x,"pp");return[l,pct(x),pct(y),'<span class="delta '+c+'">'+d+'</span>'];}),2);
+}
+function hourlyChart(f){
+ let aa=[],bb=[], labels=[];for(let h=0;h<24;h++){if(f.hour!=="all"&&Number(f.hour)!==h)continue;labels.push(h);aa.push(summarize(months[0],{...f,hour:String(h)}).wait);bb.push(summarize(months[1],{...f,hour:String(h)}).wait);}
+ let max=Math.max(5,...aa.filter(x=>x!==null),...bb.filter(x=>x!==null)),W=600,H=205,x=i=>38+(labels.length===1?263:526*i/(labels.length-1)),y=v=>168-v/max*143;
+ let grid=[0,.25,.5,.75,1].map(r=>'<line class="axis" x1="38" x2="564" y1="'+y(max*r)+'" y2="'+y(max*r)+'"/><text x="32" y="'+(y(max*r)+4)+'" text-anchor="end">'+(max*r).toFixed(0)+'</text>').join("");
+ let series=(arr,c)=>arr.map((v,i)=>v===null?"":'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+c+'"><title>'+fmtHour(labels[i])+': '+min(v)+'</title></circle>'+((i&&arr[i-1]!==null)?'<line x1="'+x(i-1)+'" y1="'+y(arr[i-1])+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="'+c+'" stroke-width="2"/>':"")).join("");
+ let tick=labels.map((h,i)=>(labels.length<6||h%4===0)?'<text x="'+x(i)+'" y="187" text-anchor="middle">'+fmtHour(h)+'</text>':"").join("");
+ return '<div class="key"><span style="--key:'+COLORS.previous+'">October</span><span style="--key:'+COLORS.current+'">November</span></div><svg viewBox="0 0 '+W+' '+H+'" class="chart" role="img" aria-label="Mean accepted booking wait in minutes by hour"><title>Mean wait among accepted bookings</title>'+grid+series(aa,COLORS.previous)+series(bb,COLORS.current)+tick+'</svg>';
+}
+function heatmap(f){
+ const rows=DATA.languages.filter(l=>f.language==="all"||l===f.language);
+ let content='<div class="heat-label">Language</div>'+Array.from({length:24},(_,h)=>'<div class="heat-hour">'+String(h).padStart(2,"0")+'</div>').join("");
+ for(const l of rows){content+='<div class="heat-label">'+l+'</div>';
+ for(let h=0;h<24;h++){if(f.hour!=="all"&&Number(f.hour)!==h){content+='<div class="cell" style="background:#f7f9f9">·</div>';continue;}
+ let q=summarize(months[1],{...f,hour:String(h),language:l}),r=q.acceptance;
+ let t=r===null?"—":Math.round(r*100),color=r===null?"#f4f7f7":r<.4?"#f4d8ba":r<.65?"#f3eccf":r<.85?"#cde5da":"#99ccbb";
+ content+='<div class="cell" style="background:'+color+'" title="'+l+' '+fmtHour(h)+': '+n(q.accepted)+' accepted / '+n(q.requests)+' requests">'+t+'</div>';}}
+ return '<div class="heatwrap"><div class="heat">'+content+'</div></div><div class="legend"><span>Acceptance %:</span><span class="swatch" style="background:#f4d8ba"></span><span>&lt;40</span><span class="swatch" style="background:#f3eccf"></span><span>40–64</span><span class="swatch" style="background:#cde5da"></span><span>65–84</span><span class="swatch" style="background:#99ccbb"></span><span>85+</span></div>';
+}
+function financeRows(f){
+ let chans=DATA.channels.filter(ch=>f.channel==="all"||ch===f.channel);
+ return table(["Channel","Oct gross","Nov gross","Nov refunds","Nov net"],chans.map(ch=>{let a=summarize(months[0],{...f,channel:ch}),b=summarize(months[1],{...f,channel:ch});return[ch,money(a.gross),money(b.gross),money(b.refunds),money(b.net)];}));
+}
+function scenarioResult(f,s){
+ if(s.disabled)return note("Shared pool","Switch acquisition channel to All channels to model the shared staffing pool fairly.",true);
+ return '<div class="scenario-result"><div><span>Observed requests</span><b>'+n(s.baseline.requests)+'</b></div><div><span>Additional modelled slots</span><b>+'+n(s.extraSlots)+'</b></div><div><span>Recovered requests (expected)</span><b>+'+n(s.recovered)+'</b></div><div><span>Acceptance rate: observed → modelled</span><b>'+pct(s.baseline.acceptance)+' → '+pct(s.newAcceptance)+'</b></div><div><span>Completed sessions: observed → modelled</span><b>'+n(s.baseline.completed)+' → '+n(s.newCompleted)+'</b></div><div><span>Incremental gross receipts</span><b class="big">+'+money(s.extraGross)+'</b></div><div><span>Modelled total gross receipts</span><b>'+money(s.newGross)+'</b></div></div><p class="small">Expected-value arithmetic. Additional capacity × assumed fill, capped at unaccepted requests per language/hour. Recovered requests complete at the observed aggregate accepted-to-completed rate. Excludes new demand, additional cost and refunds.</p>';
+}
+function pageHTML(page,f){
+ const a=summarize(months[0],f),b=summarize(months[1],f);
+ if(page==="executive"){
+ const [traffic]=delta(b.visitors,a.visitors),[revenue]=delta(b.gross,a.gross);
+ return note("Executive readout", 'November traffic '+traffic+'; gross revenue '+revenue+'. Acceptance is '+pct(b.acceptance)+' versus '+pct(a.acceptance)+' in October. Inspect conversions and segment-level availability before changing staffing.')
+ +'<div class="cards">'+card("Website visitors",b.visitors,a.visitors)+card("Acceptance rate",b.acceptance,a.acceptance,{format:pct,mode:"pp"})+card("Completed sessions",b.completed,a.completed)+card("Gross receipts",b.gross,a.gross,{format:money})+'</div>'
+ +'<div class="grid">'+panel("The five-stage journey","Bar scale: largest cohort visitor count",funnel(a,b))+panel("November request outcomes","Every request resolves to one of these outcomes",loss(b))+'</div>'
+ +panel("Conversion reconciliation","Each rate uses the previous funnel stage as denominator",comparison(a,b));
+ }
+ if(page==="conversion") return '<div class="cards">'+card("Registrations",b.registrations,a.registrations)+card("Booking requests",b.requests,a.requests)+card("Unaccepted requests",b.unaccepted,a.unaccepted,{invert:true})+card("Completion after acceptance",b.completion,a.completion,{format:pct,mode:"pp"})+'</div>'
+ +note("Intent is not fulfilment","The request count is not a revenue proxy. Compare request → acceptance with accepted → completed; investigate both.",false)
+ +'<div class="grid">'+panel("Conversion by transition","Percentage-point changes, not percent changes",comparison(a,b))+panel("Outcome decomposition","November cohort; unique booking IDs",loss(b))+'</div>'
+ +panel("Segment comparison by language","November rates; controlled by your filters",table(["Language","Requests","Accepted","Acceptance","Completed"],DATA.languages.filter(l=>f.language==="all"||l===f.language).map(l=>{let q=summarize(months[1],{...f,language:l});return[l,n(q.requests),n(q.accepted),pct(q.acceptance),n(q.completed)];})));
+ if(page==="staffing") {
+ let cap=capacity(months[1],f),prior=capacity(months[0],f),shared=f.channel==="all";
+ return '<div class="cards">'+card("Accepted booking wait",b.wait,a.wait,{format:min,invert:true})+card("Requests",b.requests,a.requests)+card("Shared available slots",cap,prior)+card("Unaccepted requests",b.unaccepted,a.unaccepted,{invert:true})+'</div>'
+ +note(shared?"Shared capacity, not proof of causality":"Capacity ignores channel filter",shared?'Capacity is measured by language and request hour. November’s synthetic supply pool was built from accepted bookings plus unused slots; this supports a demonstration, not a causal attribution.':'Staffing slots are shared by acquisition channels. Demand measures follow the selected channel; supply stays all-channel.',!shared)
+ +panel("Acceptance rate by hour and language","November; hover a cell to inspect its accepted/request count",heatmap(f))
+ +'<div class="grid" style="margin-top:16px">'+panel("Accepted booking wait by hour","Minutes, accepted bookings only; gaps indicate no observations",hourlyChart(f))
+ +panel("Language demand vs shared supply","November. Capacity is all selected hours, across channels.",table(["Language","Requests","Slots","Accepted","Acceptance"],DATA.languages.filter(l=>f.language==="all"||l===f.language).map(l=>{let x={...f,language:l},q=summarize(months[1],x);return[l,n(q.requests),n(capacity(months[1],x)),n(q.accepted),pct(q.acceptance)];})))+'</div>';
+ }
+ if(page==="finance")return '<div class="cards">'+card("Gross receipts",b.gross,a.gross,{format:money})+card("Refund credits",b.refunds,a.refunds,{format:money,invert:true})+card("Net collections",b.net,a.net,{format:money})+card("Gross / completed",ratio(b.gross,b.completed),ratio(a.gross,a.completed),{format:v=>v===null?"—":money(v)})+'</div>'
+ +note("Gross is not profit","The fictional unit price is ₹50 per completion. Net collections subtract refunds but exclude operating costs and taxes. Transfers map to the original booking cohort even if the refund happens later.")
+ +'<div class="grid">'+panel("Revenue bridge","October and November gross, refunds and net receipts",table(["Measure","October","November"],[["Gross receipts",money(a.gross),money(b.gross)],["Less: refund credits",money(a.refunds),money(b.refunds)],["Net collections",money(a.net),money(b.net)]],2))+panel("Revenue integrity","One successful capture per completed booking",table(["Check","November"],[["Completed bookings",n(b.completed)],["Unit gross price","₹50"],["Expected gross",money(b.completed*50)],["Actual gross",money(b.gross)],["Difference",money(b.gross-b.completed*50)]],4))+'</div>'
+ +panel("Acquisition-channel receipts","Cash collections by booking cohort and channel",financeRows(f));
+ if(page==="scenario"){
+ let s=scenario(f,f.capacity??20,f.fill??60);
+ return note("Scenario, not forecast","This simple counterfactual changes only capacity and the assumed fraction of new slots that fill. It does not infer that more capacity causes the observed revenue decline.",true)
+ +'<div class="grid">'+panel("Decision controls","Adjust expected lift and fill; defaults 20% capacity, 60% fill.",'<div class="control"><div class="ctl-head"><label for="capacity-slider">Capacity increase</label><output id="cap-output">'+(f.capacity??20)+'%</output></div><input type="range" min="0" max="100" step="5" value="'+(f.capacity??20)+'" id="capacity-slider"><small>Additional slots in each included hour/language pool.</small></div><div class="control"><div class="ctl-head"><label for="fill-slider">Fill of incremental slots</label><output id="fill-output">'+(f.fill??60)+'%</output></div><input type="range" min="0" max="100" step="5" value="'+(f.fill??60)+'" id="fill-slider"><small>Illustrative assumption, not an estimated probability.</small></div><h3>Model guardrails</h3><p class="small">New acceptances cannot exceed historical requests. Captured gross per additional completion = ₹50. Existing refunds are not projected.</p>')+panel("November counterfactual","Current selected cohort, conditional on your assumptions",'<div id="scenario-output">'+scenarioResult(f,s)+'</div>')+'</div>'
+ +panel("Leadership decision","Recommended next step",'Run a limited, time-boxed capacity experiment in the lowest-acceptance language/hour cells, then measure acceptance, completion, service quality and marginal cost before expanding. Randomized or staggered rollout helps separate capacity effects from changing demand.');
+ }
+ throw Error("Unknown dashboard page");
+}
+function csvText(f){
+ const columns=["month",...measures,"net","acceptance_rate","completion_given_acceptance","avg_accept_wait_min","language_filter","hour_filter","channel_filter"];
+ return [columns.join(","),...months.map(month=>{let v=summarize(month,f);return [month,...measures.map(k=>v[k]),v.net,v.acceptance??"",v.completion??"",v.wait??"",f.language,f.hour,f.channel].join(",");})].join("\n")+"\n";
+}
+function render(){
+ const [ey,title,intro]=PAGES[state.page];
+ for(const [id,t] of [["eyebrow",ey],["title",title],["intro",intro]])document.getElementById(id).textContent=t;
+ document.querySelectorAll("[data-page]").forEach(button=>{let active=button.dataset.page===state.page;button.classList.toggle("active",active);button.setAttribute("aria-current",active?"page":"false");});
+ document.getElementById("scope").textContent="October vs November · "+(state.language==="all"?"all languages":state.language)+" · "+(state.hour==="all"?"all hours":fmtHour(Number(state.hour)));
+ document.getElementById("content").innerHTML=pageHTML(state.page,state);
+ if(state.page==="scenario"){
+ for(const [id,k,out] of [["capacity-slider","capacity","cap-output"],["fill-slider","fill","fill-output"]]){
+ document.getElementById(id).addEventListener("input",e=>{state[k]=Number(e.target.value);document.getElementById(out).textContent=state[k]+"%";document.getElementById("scenario-output").innerHTML=scenarioResult(state,scenario(state,state.capacity,state.fill));});
+ }}
+}
+function init(){
+ for(const [key,values] of [["language",DATA.languages.map(x=>[x,x])],["hour",Array.from({length:24},(_,i)=>[String(i),fmtHour(i)])],["channel",DATA.channels.map(x=>[x,x])]]){
+ const select=document.getElementById(key);
+ for(const [value,label] of values){let opt=document.createElement("option");opt.value=value;opt.textContent=label;select.appendChild(opt);}
+ select.addEventListener("change",e=>{state[key]=e.target.value;render();});
+ }
+ document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>{state.page=button.dataset.page;render();}));
+ document.getElementById("reset").addEventListener("click",()=>{for(const k of ["language","hour","channel"]){state[k]="all";document.getElementById(k).value="all";}state.capacity=20;state.fill=60;render();});
+ document.getElementById("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([csvText(state)],{type:"text/csv"}));let a=document.createElement("a");a.href=url;a.download="pulse360-filtered-kpis.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ render();
+}
+globalThis.Pulse={DATA,summarize,capacity,scenario,pageHTML,csvText,init,state};
+if(typeof document!=="undefined")init();
+</script>
+</body>
+</html>
