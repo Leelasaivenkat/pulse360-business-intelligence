@@ -2,7 +2,7 @@
 
 **Why can bookings and revenue fall while website traffic grows?**
 
-Pulse360 is an end-to-end, reproducible business analytics case study. It traces an anonymized fictional booking platform from visit to completion, reconciles payment events to the correct cohort, diagnoses funnel leakage, and exposes a capacity sensitivity model. Designed for Data Analyst, Business Analyst, BI Developer and Product Analyst interview demonstrations.
+Pulse360 is an end-to-end, reproducible business analytics case study. It traces an anonymized fictional booking platform from visit to completion, reconciles payment events to the correct cohort, diagnoses funnel leakage, and exposes a capacity sensitivity model. Designed to demonstrate analytical reconciliation, funnel diagnosis and reproducible decision support.
 
 ![Computed executive summary from the generated dataset; not a dashboard screenshot](reports/executive-summary.svg)
 
@@ -51,7 +51,7 @@ Management notices that visitors grew 42.9%, but gross receipts declined 12.5%. 
 4. **Financials:** show capture checks: 2,800 × ₹50 = ₹140,000 gross; subtract ₹4,550 refund credits to get ₹135,450 net collections.
 5. **Scenario:** click Reset, set 20% capacity and 60% fill, then change the fill assumption. Explain why recovery is capped by unaccepted demand in each language/hour cell. Download CSV of selected KPIs.
 
-See [interview/demo guide](docs/demo-and-interview.md) for a record to inspect and deeper technical discussion.
+See the architecture and acceptance criteria for implementation details.
 
 ## Quick start
 
@@ -90,7 +90,7 @@ Deep dive: [architecture](docs/architecture.md), [SQL KPI query](sql/kpis.sql), 
 
 ## Contribution and limitations
 
-This is a new AI-assisted portfolio demonstration built to the owner's requested project specification, with synthetic records only. It must not be represented as previous employer work, a production application, independently authored historical experience, or real business metrics. The owner should run it, inspect the queries/logic, modify one scenario, and be ready to explain the decisions before presenting it as their own learned contribution.
+This is a new AI-assisted portfolio demonstration built to the owner's requested project specification, with synthetic records only. It must not be represented as previous employer work, a production application, independently authored historical experience, or real business metrics. The owner supplied the portfolio brief and priorities. Substantial implementation was AI-assisted; independently completed technical work has not yet been documented.
 
 SQLite, portable HTML and the live desktop-browser dashboard are validated. A PostgreSQL deployment path is documented but not run. Native PBIP/PBIR project source has been generated and schema-validated; Windows Power BI Desktop is needed to open, refresh, check the visual pages and save a real PBIX. No PBIX binary is fabricated. Mobile visual checks and a screen recording remain to be completed. There is no real payment gateway, customer data, staffing roster, authentication, accounting advice or profitability/cost model.
 
