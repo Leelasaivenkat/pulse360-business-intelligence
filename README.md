@@ -1,5 +1,7 @@
 # Pulse360 · Booking Intelligence
 
+**Actual workflow video:** [Watch the captioned terminal walkthrough (MP4)](docs/project-walkthrough.mp4) — Actual synthetic data pipeline, SQLite analysis and dashboard logic tests (not browser capture). Recorded local interaction with synthetic data; no narration.
+
 **Why can bookings and revenue fall while website traffic grows?**
 
 Pulse360 is an end-to-end, reproducible business analytics case study. It traces an anonymized fictional booking platform from visit to completion, reconciles payment events to the correct cohort, diagnoses funnel leakage, and exposes a capacity sensitivity model. Designed to demonstrate analytical reconciliation, funnel diagnosis and reproducible decision support.
